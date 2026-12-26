@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKADANTA Technology: websites and security for growing businesses</title>
+<meta name="description" content="Type your business name and see your website. EKADANTA Technology, Bengaluru.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;800&family=Noto+Sans+Kannada:wght@400;800&family=Noto+Sans+Tamil:wght@400;800&family=Noto+Sans+Telugu:wght@400;800&display=swap">
+<style>
+:root{--bg:#070817;--text:#f4f3ff;--mute:#aaa9c9;--sun:#ff9a3c;--pink:#ff4d8d;--cyan:#4de3ff;--glass:#ffffff0d;--line:#ffffff1f;--grad:linear-gradient(100deg,var(--sun),var(--pink) 50%,var(--cyan));--d:"Syne","Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu","Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip!important;background:var(--bg);color:var(--text);font:1.05rem/1.7 Manrope,"Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu","Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--d);line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6.2vw,4.8rem);font-weight:800}
+h2{font-size:clamp(2rem,4.6vw,3.5rem);font-weight:800;margin-bottom:1rem}
+h3{font-size:1.3rem}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+canvas{transition:opacity .5s;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,#7a4dff38,#ff4d8d14 45%,transparent 68%);pointer-events:none;z-index:0}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:9}
+main,footer{position:relative;z-index:1}header{position:relative;z-index:10}
+.wrap{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+nav{position:fixed;top:14px;left:50%;translate:-50% 0;display:flex;gap:1.5rem;align-items:center;padding:.55rem .6rem .55rem 1.3rem;background:#0d0f24b8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;z-index:8;white-space:nowrap;font-size:.9rem}
+nav b{font-family:var(--d);letter-spacing:.04em}
+nav a{text-decoration:none}
+nav a:not(.btn):hover{color:var(--cyan)}
+.btn{display:inline-block;border:0;cursor:pointer;font:800 1rem Manrope,sans-serif;color:#130716;background:var(--grad);background-size:200% 100%;padding:.85rem 1.6rem;border-radius:99px;text-decoration:none;animation:flow 5s ease-in-out infinite alternate;transition:translate .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 10px 40px -6px var(--pink)}
+nav .btn{padding:.45rem 1.1rem;font-size:.85rem}
+@keyframes flow{to{background-position:100% 0}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:6rem 0 4rem}
+.hero h1{max-width:18ch}
+.hero h1 span{display:inline-block;animation:rise .8s calc(var(--i)*90ms) cubic-bezier(.2,.9,.2,1) both}
+@keyframes rise{from{opacity:0;translate:0 60px;rotate:8deg;filter:blur(8px)}}
+.hero p{color:var(--mute);margin-top:1rem}
+.ask{display:flex;gap:.5rem;margin-top:1.75rem;padding:.4rem;background:#0d0f24d9;border:1px solid var(--line);border-radius:99px;width:min(560px,100%)}
+.ask:focus-within{border-color:var(--cyan);box-shadow:0 0 40px -8px var(--cyan)}
+.ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:600 1.05rem Manrope,sans-serif;padding:0 1.1rem}
+.hint{margin-top:1.25rem;font-size:.85rem;color:var(--mute)}
+.marq{overflow:hidden;border-block:1px solid var(--line);background:#0a0b1ecc;padding:.8rem 0;font:700 1.4rem var(--d);white-space:nowrap}
+.marq div{display:inline-block;animation:slide 24s linear infinite}
+.marq span{margin-right:3rem}
+@keyframes slide{to{translate:-50% 0}}
+section{min-height:90svh;display:flex;align-items:center;padding:6rem 0;scroll-margin-top:0}
+.half{max-width:520px}
+.right .half{margin-left:auto}
+.lead{color:var(--mute);max-width:52ch}
+.reveal{opacity:0;translate:0 50px;transition:opacity .7s,translate .7s cubic-bezier(.2,.9,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.chips button{font:600 .95rem Manrope,sans-serif;color:var(--text);background:var(--glass);border:1px solid var(--line);padding:.55rem 1.1rem;border-radius:99px;cursor:pointer;transition:scale .2s}
+.chips button:hover{scale:1.07}
+.chips button[aria-pressed=true]{background:var(--text);color:#130716}
+.stage{perspective:1000px;display:flex;justify-content:center}
+.phone{width:min(310px,100%);padding:10px;border-radius:46px;background:linear-gradient(150deg,#3b3d63,#0b0c1a 40%,#33355a);box-shadow:0 50px 100px -30px #000,0 0 90px -30px var(--c,#ff4d8d);transform-style:preserve-3d;transition:transform .15s ease-out}
+.screen{--c:#d9480f;background:#fff;color:#15132b;border-radius:37px;overflow:hidden;min-height:540px;display:flex;flex-direction:column}
+.cover{background:linear-gradient(160deg,var(--c),#15132b 130%);color:#fff;padding:3rem 1.4rem 1.6rem;transition:background .4s}
+.cover h3{font-size:1.9rem;overflow-wrap:anywhere}
+.cover p{font-size:.88rem;opacity:.9;margin-top:.4rem;line-height:1.5}
+.screen ul{list-style:none;padding:.4rem 1.2rem;flex:1}
+.screen li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid #eceaf4;font-size:.86rem;animation:rise .5s both}
+.screen li b{color:var(--c);text-align:right}
+.pill{margin:0 1.2rem 1.4rem;padding:.8rem;border-radius:99px;background:var(--c);color:#fff;font-weight:800;font-size:.9rem;text-align:center;animation:pulse 2s infinite}
+@keyframes pulse{50%{scale:1.04}}
+.ba{--p:50%;position:relative;height:430px;border-radius:24px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;user-select:none}
+.ba>.old,.ba>.new{position:absolute;inset:0;padding:clamp(1.2rem,4vw,3rem)}
+.old{background:#d8d8d8;color:#333;font:1rem/1.6 "Times New Roman",serif}
+.old u{color:#00e}
+.new{background:radial-gradient(120% 120% at 80% 0,#ff4d8d55,transparent 60%),#15132b;clip-path:inset(0 0 0 var(--p));display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right}
+.new h3{font-size:clamp(1.8rem,4.5vw,3.2rem);max-width:12ch;margin-bottom:1rem}
+.knob{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--grad);pointer-events:none}
+.knob::after{content:"\2194";position:absolute;top:50%;left:50%;translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:#fff;color:#15132b;display:grid;place-items:center;font-weight:800}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:2}
+.ba:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
+.cards{display:grid;gap:1rem;margin-top:2rem}
+.grid4{grid-template-columns:1fr 1fr}
+.card{position:relative;background:#0f1129d1;border:1px solid var(--line);border-radius:22px;padding:1.6rem;transition:transform .15s ease-out,border-color .2s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,-40%),#ff4d8d33,transparent 70%);pointer-events:none}
+.card:hover{border-color:#ffffff66}
+.card p{color:var(--mute);font-size:.97rem;margin-top:.4rem}
+.card a{display:inline-block;margin-top:.8rem;font-weight:800;color:var(--cyan)}
+.face{width:170px;height:170px;border-radius:50%;padding:5px;background:conic-gradient(var(--sun),var(--pink),var(--cyan),var(--sun));margin-bottom:1.5rem;animation:spin 8s linear infinite}
+.face img{width:100%;height:100%;border-radius:50%;object-fit:cover;animation:spin 8s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.steps{list-style:none;counter-reset:s;margin-top:2rem;display:grid;gap:1rem}
+.steps li{counter-increment:s;display:flex;gap:1.2rem;align-items:center;background:#0f1129d1;border:1px solid var(--line);border-radius:18px;padding:1rem 1.4rem}
+.steps li::before{content:counter(s);font:800 2.2rem var(--d);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:1.2em}
+footer{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:6rem 0 2rem}
+footer .btn{font-size:1.2rem;padding:1.1rem 2.2rem;margin-top:2rem}
+footer .links{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;overflow-wrap:anywhere}
+footer small{margin-top:4rem;color:var(--mute)}
+@media(max-width:860px){.two,.grid4{grid-template-columns:1fr}.right .half{margin-left:0}nav a:not(.btn){display:none}.hero{padding-bottom:2.5rem}}
+@media(max-width:480px){.ask{flex-direction:column;border-radius:24px}.ask input{padding:.7rem 1rem;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;translate:0 0}}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(90px);opacity:.34}
+.aurora i{position:absolute;width:38vw;height:38vw;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#6a3cff;left:5%;top:10%}.aurora i:nth-child(2){background:#ff4d8d;right:8%;top:30%;animation-delay:-6s}.aurora i:nth-child(3){background:#0fa3c7;left:30%;bottom:0;animation-delay:-11s}
+@keyframes drift{to{translate:12vw -9vh;scale:1.25}}
+.hero h1{max-width:min(100%,66rem)}
+.hero h1 span{background:linear-gradient(180deg,#fff 40%,#ffc2a8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.ask{position:relative}
+nav select{font:600 .85rem Manrope,"Noto Sans Devanagari","Noto Sans Kannada",sans-serif;color:var(--text);background:#171a36;border:1px solid var(--line);border-radius:99px;padding:.4rem .6rem;cursor:pointer}
+nav a.on:not(.btn){color:var(--cyan)}
+.art{margin:-1.6rem -1.6rem 1.2rem;height:130px;display:grid;place-items:center;background:radial-gradient(120% 140% at 20% 0,var(--a),transparent 70%),#0b0d22;border-bottom:1px solid var(--line)}
+.art svg{width:84px;height:84px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:scale .3s}
+.card:hover .art svg{scale:1.18}
+.art .run{stroke-dasharray:8 10;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+:lang(hi) h1,:lang(mr) h1,:lang(kn) h1,:lang(ta) h1,:lang(te) h1{font-size:clamp(1.8rem,4.6vw,3.4rem);line-height:1.35}
+:lang(hi) h2,:lang(mr) h2,:lang(kn) h2,:lang(ta) h2,:lang(te) h2{font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.35}
+@media(max-width:480px){nav{gap:.5rem;padding-left:.9rem}nav b{font-size:.8rem}nav .btn{display:none}}
+.marq div{animation:none}
+.steps{position:relative;padding-left:1.6rem}
+.steps::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--grad);transform-origin:top;transform:scaleY(var(--fill,1))}
+.steps li{transition:opacity .7s,translate .7s,border-color .3s,box-shadow .3s,scale .3s}
+.steps li.lit{border-color:var(--pink);box-shadow:0 0 40px -12px var(--pink);scale:1.03}
+.ripple{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid var(--cyan);pointer-events:none;z-index:20;animation:ripple .7s ease-out forwards}
+@keyframes ripple{to{scale:14;opacity:0}}
+.reveal{scale:.92;filter:blur(8px);transition:opacity .7s,translate .7s cubic-bezier(.2,.9,.2,1),scale .7s cubic-bezier(.2,.9,.2,1),filter .7s}
+.reveal.in{scale:1;filter:none}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){
+.pin{display:block;height:300vh;padding:0}
+.pin>.wrap{position:sticky;top:0;height:100vh;width:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-left:max(1.5rem,calc((100% - 1140px)/2))}
+.pin .grid4{display:flex;width:max-content;gap:2rem;padding-right:3rem;will-change:transform}
+.pin .card{width:min(460px,70vw);flex:none}
+.pin .card .art{height:210px}.pin .card .art svg{width:130px;height:130px}
+.pin .card.reveal{opacity:1;translate:none;scale:1;filter:none}
+}
+@media(prefers-reduced-motion:reduce){.reveal{scale:1;filter:none}}
+@media(min-width:861px){
+.hero h1:lang(en){font-size:clamp(2.2rem,min(4.8vw,8.5vh),4.4rem)}
+h2:lang(en){font-size:clamp(2rem,min(3.4vw,6.5vh),3.1rem)}
+.half{max-width:580px}
+section:not(.pin){padding:5.5rem 0 2.5rem}
+#services .cards{margin-top:1.25rem;gap:.7rem}#services .card{padding:1rem 1.4rem}
+.ba{height:min(430px,56vh)}
+.screen{min-height:min(540px,68vh)}.cover{padding-top:2rem}
+.face{width:min(170px,20vh);height:min(170px,20vh);margin-bottom:1rem}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="glow" aria-hidden="true"></div>
+<div id="bar" aria-hidden="true"></div>
+<header>
+  <nav aria-label="Main"><b>EKADANTA</b><a href="#try">Try it</a><a href="#services">Services</a><a href="#founder">Founder</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option></select><a class="btn" href="#contact">Talk to us</a></nav>
+</header>
+<main>
+<div class="hero wrap" data-shape="word" data-x=".5" data-y=".27" data-s=".9">
+  <h1><span style="--i:0">Your</span> <span style="--i:1">business</span> <span style="--i:2">deserves</span> <span style="--i:3">to</span> <span style="--i:4">be</span> <span style="--i:5">seen.</span></h1>
+  <p>Type its name and watch your website appear.</p>
+  <form class="ask" id="ask"><input id="biz" maxlength="28" placeholder="Your business name" aria-label="Your business name" autocomplete="organization"><button class="btn">Show my website</button></form>
+  <div class="hint">Move your cursor or finger across the lights. Click to scatter them.</div>
+</div>
+<div class="marq" aria-hidden="true"><div><span>Websites</span><span>Booking forms</span><span>WhatsApp buttons</span><span>Google Maps</span><span>Security checks</span><span>Dashboards</span><span>Websites</span><span>Booking forms</span><span>WhatsApp buttons</span><span>Google Maps</span><span>Security checks</span><span>Dashboards</span></div></div>
+<section id="try" data-shape="store" data-x=".22" data-y=".55" data-s=".55" data-a=".2">
+  <div class="wrap two">
+    <div class="reveal">
+      <h2>This is your shop, on a phone.</h2>
+      <p class="lead">Pick what you do. The name you typed is already on it. It is a sample design, not a finished site.</p>
+      <div class="chips" role="group" aria-label="Type of business">
+        <button type="button" data-k="0" aria-pressed="true">Bakery or cafe</button><button type="button" data-k="1" aria-pressed="false">Clinic</button><button type="button" data-k="2" aria-pressed="false">Tuition</button><button type="button" data-k="3" aria-pressed="false">Salon</button><button type="button" data-k="4" aria-pressed="false">Shop</button>
+      </div>
+      <a class="btn mag" id="want" href="https://wa.me/919930295922" target="_blank" rel="noopener">I want this on WhatsApp</a>
+    </div>
+    <div class="stage reveal">
+      <div class="phone" id="phone"><div class="screen" id="screen">
+        <div class="cover"><h3 id="name">Your Business</h3><p id="line"></p></div>
+        <ul id="rows"></ul>
+        <div class="pill" id="cta"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section data-shape="phone" data-x=".83" data-y=".5" data-s=".55">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Drag to see the difference.</h2>
+      <p class="lead" style="margin-bottom:2rem">An illustration of a dated page next to a modern one.</p>
+      <div class="ba" id="ba">
+        <div class="old"><h3 style="font-family:inherit">Welcome to our website!!!</h3><p>We are best quality shop since long time.</p><p><u>Click here</u> | <u>Home</u> | <u>About</u></p><p>For enquiry please contact on landline during office hours only.</p><p>Page under construction.</p></div>
+        <div class="new"><h3>Open today. Order in one tap.</h3><p class="lead">Prices, photos, directions and WhatsApp, all easy to find.</p><span class="btn" style="margin-top:1.2rem">Order now</span></div>
+        <div class="knob"></div>
+        <input type="range" id="range" min="0" max="100" value="50" aria-label="Compare the old and new page">
+      </div>
+    </div>
+  </div>
+</section>
+<section id="services" data-shape="shield" data-x=".76" data-y=".52" data-s=".62">
+  <div class="wrap">
+    <div class="half">
+      <h2 class="reveal">Built to sell. Checked to be safe.</h2>
+      <div class="cards">
+        <article class="card tilt reveal"><h3>Websites</h3><p>Made for phones first, with your services, timings, map and a call or WhatsApp button.</p></article>
+        <article class="card tilt reveal"><h3>Time-saving tools</h3><p>Enquiry forms, booking lists and simple dashboards in place of repeated manual work.</p></article>
+        <article class="card tilt reveal"><h3>Security checks</h3><p>Website, Wi-Fi and accounts reviewed, with a short list of what to fix first. Only what you own, with your written permission.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="founder" class="right" data-shape="word1" data-x=".22" data-y=".5" data-s=".55">
+  <div class="wrap">
+    <div class="half reveal">
+      <div class="face"><img src="data:image/jpeg;base64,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" alt="Priyaansh Jaiswal"></div>
+      <h2>You deal with a real person.</h2>
+      <p class="lead">I'm Priyaansh Jaiswal, founder of EKADANTA Technology (2025) and a final-year cyber security student at RV University. I hold the Google Cybersecurity and IBM Cybersecurity Analyst certificates, and my team of two took third place in the Nokia Shark Tank 2026 preliminary round at RV University.</p>
+    </div>
+  </div>
+</section>
+<section class="pin" id="work" data-shape="shield" data-x=".9" data-y=".16" data-s=".28">
+  <div class="wrap">
+    <h2 class="reveal">Things we have built</h2>
+    <p class="lead reveal">Personal and college projects by the founder, with public code.</p>
+    <div class="cards grid4">
+      <article class="card tilt reveal"><div class="art" style="--a:#6a3cff88" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="16" y="28" width="32" height="26" rx="5"/><path d="M22 28v-8a10 10 0 0 1 20 0v8"/><circle cx="32" cy="41" r="4"/><circle class="run" cx="32" cy="32" r="30"/></svg></div><h3>CloudContextGuard</h3><p>Blocks a risky login to cloud data even when the password is right.</p><a href="https://github.com/priyaansh21/CloudContextGuard">View the code</a></article>
+      <article class="card tilt reveal"><div class="art" style="--a:#ff9a3c88" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 56h48M14 48V36M26 48V26M38 48V32M50 48V16"/><path class="run" d="M10 30L24 16L38 22L54 6"/></svg></div><h3>FinPlanPremium</h3><p>A web app for income, expenses, budgets and savings goals.</p><a href="https://github.com/priyaansh21/FinPlanPremium">View the code</a></article>
+      <article class="card tilt reveal"><div class="art" style="--a:#ff4d8d88" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 10h16v16H10zM38 10h16v16H38zM10 38h16v16H10zM38 38h6v6h-6zM50 50h4v4h-4z"/><path class="run" d="M4 32h56"/></svg></div><h3>QR phishing detector</h3><p>Warns you when the link behind a QR code looks dangerous.</p><a href="https://github.com/priyaansh21/QR-Fishing-Detector">View the code</a></article>
+      <article class="card tilt reveal"><div class="art" style="--a:#4de3ff77" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="8"/><circle cx="10" cy="12" r="5"/><circle cx="54" cy="14" r="5"/><circle cx="12" cy="52" r="5"/><circle cx="52" cy="52" r="5"/><path class="run" d="M14 15L26 27M50 17L38 27M16 49L26 38M48 49L38 38"/></svg></div><h3>Network intrusion detection</h3><p>Watches a network for attacks and raises alerts on a live dashboard.</p><a href="https://github.com/priyaansh21/NIDS">View the code</a></article>
+    </div>
+  </div>
+</section>
+<section class="right" data-shape="phone" data-x=".22" data-y=".5" data-s=".55">
+  <div class="wrap"><div class="half">
+    <h2 class="reveal">Four steps to live.</h2>
+    <ol class="steps"><li class="reveal">Tell us what your business needs.</li><li class="reveal">Get a written scope, price and date.</li><li class="reveal">See a draft and ask for changes.</li><li class="reveal">Go live, and learn how to update it.</li></ol>
+  </div></div>
+</section>
+</main>
+<footer id="contact" class="wrap" data-shape="chat" data-x=".5" data-y=".27" data-s=".6">
+  <h2>Let's build yours.</h2>
+  <p class="lead">One message is enough to start.</p>
+  <a class="btn mag" id="want2" href="https://wa.me/919930295922" target="_blank" rel="noopener">Message us on WhatsApp</a>
+  <div class="links"><a href="tel:+919930295922">+91 99302 95922</a><a href="mailto:jaiswalpriyaansh21@gmail.com">jaiswalpriyaansh21@gmail.com</a><a href="https://www.linkedin.com/in/priyaansh-jaiswal">LinkedIn</a></div>
+  <small>EKADANTA Technology, Electronic City, Bengaluru</small>
+</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+// languages
+const T={"Try it": ["आज़माएँ", "ಪ್ರಯತ್ನಿಸಿ", "முயற்சிக்கவும்", "ప్రయత్నించండి", "वापरून पहा"], "Services": ["सेवाएँ", "ಸೇವೆಗಳು", "சேவைகள்", "సేవలు", "सेवा"], "Founder": ["संस्थापक", "ಸಂಸ್ಥಾಪಕ", "நிறுவனர்", "వ్యవస్థాపకుడు", "संस्थापक"], "Talk to us": ["हमसे बात करें", "ನಮ್ಮೊಂದಿಗೆ ಮಾತನಾಡಿ", "எங்களிடம் பேசுங்கள்", "మాతో మాట్లాడండి", "आमच्याशी बोला"], "Your business deserves to be seen.": ["आपका कारोबार सबको दिखना चाहिए।", "ನಿಮ್ಮ ವ್ಯಾಪಾರ ಎಲ್ಲರಿಗೂ ಕಾಣಬೇಕು.", "உங்கள் தொழில் அனைவருக்கும் தெரிய வேண்டும்.", "మీ వ్యాపారం అందరికీ కనిపించాలి.", "तुमचा व्यवसाय सर्वांना दिसायला हवा."], "Type its name and watch your website appear.": ["उसका नाम लिखें और अपनी वेबसाइट बनती देखें।", "ಅದರ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ, ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್ ಮೂಡುವುದನ್ನು ನೋಡಿ.", "அதன் பெயரைத் தட்டச்சு செய்து, உங்கள் இணையதளம் தோன்றுவதைப் பாருங்கள்.", "దాని పేరు టైప్ చేసి, మీ వెబ్‌సైట్ కనిపించడం చూడండి.", "त्याचे नाव लिहा आणि तुमची वेबसाइट तयार होताना पहा."], "Your business name": ["आपके कारोबार का नाम", "ನಿಮ್ಮ ವ್ಯಾಪಾರದ ಹೆಸರು", "உங்கள் தொழிலின் பெயர்", "మీ వ్యాపారం పేరు", "तुमच्या व्यवसायाचे नाव"], "Show my website": ["मेरी वेबसाइट दिखाएँ", "ನನ್ನ ವೆಬ್‌ಸೈಟ್ ತೋರಿಸಿ", "என் இணையதளத்தைக் காட்டு", "నా వెబ్‌సైట్ చూపించు", "माझी वेबसाइट दाखवा"], "Move your cursor or finger across the lights. Click to scatter them.": ["रोशनी पर कर्सर या उंगली घुमाएँ। बिखेरने के लिए क्लिक करें।", "ಬೆಳಕಿನ ಮೇಲೆ ಕರ್ಸರ್ ಅಥವಾ ಬೆರಳು ಆಡಿಸಿ. ಚದುರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.", "ஒளிப்புள்ளிகள் மீது கர்சர் அல்லது விரலை நகர்த்துங்கள். சிதறடிக்க கிளிக் செய்யுங்கள்.", "వెలుగుల మీద కర్సర్ లేదా వేలు కదపండి. చెదరగొట్టడానికి క్లిక్ చేయండి.", "दिव्यांवर कर्सर किंवा बोट फिरवा. विखुरण्यासाठी क्लिक करा."], "Websites": ["वेबसाइट", "ವೆಬ್‌ಸೈಟ್‌ಗಳು", "இணையதளங்கள்", "వెబ్‌సైట్‌లు", "वेबसाइट"], "Booking forms": ["बुकिंग फ़ॉर्म", "ಬುಕಿಂಗ್ ಫಾರ್ಮ್‌ಗಳು", "முன்பதிவுப் படிவங்கள்", "బుకింగ్ ఫారాలు", "बुकिंग फॉर्म"], "WhatsApp buttons": ["WhatsApp बटन", "WhatsApp ಬಟನ್‌ಗಳು", "WhatsApp பொத்தான்கள்", "WhatsApp బటన్లు", "WhatsApp बटणे"], "Google Maps": ["Google Maps", "Google Maps", "Google Maps", "Google Maps", "Google Maps"], "Security checks": ["सुरक्षा जाँच", "ಭದ್ರತಾ ಪರಿಶೀಲನೆ", "பாதுகாப்புச் சோதனை", "భద్రతా తనిఖీ", "सुरक्षा तपासणी"], "Dashboards": ["डैशबोर्ड", "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು", "டாஷ்போர்டுகள்", "డాష్‌బోర్డులు", "डॅशबोर्ड"], "This is your shop, on a phone.": ["यह है आपकी दुकान, फ़ोन पर।", "ಇದು ಫೋನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಅಂಗಡಿ.", "இது ஃபோனில் உங்கள் கடை.", "ఇది ఫోన్‌లో మీ దుకాణం.", "हे तुमचे दुकान, फोनवर."], "Pick what you do. The name you typed is already on it. It is a sample design, not a finished site.": ["अपना काम चुनें। आपका लिखा नाम इस पर पहले से है। यह एक नमूना डिज़ाइन है, तैयार साइट नहीं।", "ನಿಮ್ಮ ಕೆಲಸ ಆಯ್ಕೆಮಾಡಿ. ನೀವು ಟೈಪ್ ಮಾಡಿದ ಹೆಸರು ಇದರಲ್ಲಿದೆ. ಇದು ಮಾದರಿ ವಿನ್ಯಾಸ, ಪೂರ್ಣಗೊಂಡ ಸೈಟ್ ಅಲ್ಲ.", "உங்கள் தொழிலைத் தேர்ந்தெடுங்கள். நீங்கள் தட்டச்சு செய்த பெயர் இதில் உள்ளது. இது ஒரு மாதிரி வடிவமைப்பு, முடிக்கப்பட்ட தளம் அல்ல.", "మీ పని ఎంచుకోండి. మీరు టైప్ చేసిన పేరు ఇందులో ఉంది. ఇది నమూనా డిజైన్, పూర్తయిన సైట్ కాదు.", "तुमचे काम निवडा. तुम्ही लिहिलेले नाव यावर आधीच आहे. हा नमुना आराखडा आहे, तयार साइट नाही."], "Bakery or cafe": ["बेकरी या कैफ़े", "ಬೇಕರಿ ಅಥವಾ ಕೆಫೆ", "பேக்கரி அல்லது கஃபே", "బేకరీ లేదా కేఫ్", "बेकरी किंवा कॅफे"], "Clinic": ["क्लिनिक", "ಕ್ಲಿನಿಕ್", "கிளினிக்", "క్లినిక్", "क्लिनिक"], "Tuition": ["ट्यूशन", "ಟ್ಯೂಷನ್", "டியூஷன்", "ట్యూషన్", "शिकवणी"], "Salon": ["सैलून", "ಸಲೂನ್", "சலூன்", "సెలూన్", "सलून"], "Shop": ["दुकान", "ಅಂಗಡಿ", "கடை", "దుకాణం", "दुकान"], "I want this on WhatsApp": ["मुझे यह चाहिए (WhatsApp)", "ನನಗೆ ಇದು ಬೇಕು (WhatsApp)", "எனக்கு இது வேண்டும் (WhatsApp)", "నాకు ఇది కావాలి (WhatsApp)", "मला हे हवे (WhatsApp)"], "Drag to see the difference.": ["फ़र्क देखने के लिए खिसकाएँ।", "ವ್ಯತ್ಯಾಸ ನೋಡಲು ಎಳೆಯಿರಿ.", "வித்தியாசத்தைக் காண இழுக்கவும்.", "తేడా చూడటానికి లాగండి.", "फरक पाहण्यासाठी सरकवा."], "An illustration of a dated page next to a modern one.": ["पुराने और आधुनिक पेज का एक उदाहरण।", "ಹಳೆಯ ಮತ್ತು ಆಧುನಿಕ ಪುಟದ ಒಂದು ಉದಾಹರಣೆ.", "பழைய மற்றும் நவீனப் பக்கத்தின் ஒரு எடுத்துக்காட்டு.", "పాత, ఆధునిక పేజీల ఒక ఉదాహరణ.", "जुन्या आणि आधुनिक पानाचे एक उदाहरण."], "Welcome to our website!!!": ["हमारी वेबसाइट में आपका स्वागत है!!!", "ನಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಸುಸ್ವಾಗತ!!!", "எங்கள் இணையதளத்திற்கு வரவேற்கிறோம்!!!", "మా వెబ్‌సైట్‌కు స్వాగతం!!!", "आमच्या वेबसाइटवर स्वागत आहे!!!"], "We are best quality shop since long time.": ["हम बहुत समय से बेस्ट क्वालिटी दुकान हैं।", "ನಾವು ಬಹಳ ಕಾಲದಿಂದ ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಅಂಗಡಿ.", "நாங்கள் நீண்ட காலமாக சிறந்த தரக் கடை.", "మేము చాలా కాలంగా ఉత్తమ నాణ్యత దుకాణం.", "आम्ही खूप काळापासून उत्तम दर्जाचे दुकान आहोत."], "Click here": ["यहाँ क्लिक करें", "ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ", "இங்கே கிளிக் செய்க", "ఇక్కడ క్లిక్ చేయండి", "येथे क्लिक करा"], "Home": ["होम", "ಮುಖಪುಟ", "முகப்பு", "హోమ్", "मुख्यपृष्ठ"], "About": ["हमारे बारे में", "ನಮ್ಮ ಬಗ್ಗೆ", "எங்களைப் பற்றி", "మా గురించి", "आमच्याबद्दल"], "For enquiry please contact on landline during office hours only.": ["पूछताछ के लिए केवल कार्यालय समय में लैंडलाइन पर संपर्क करें।", "ವಿಚಾರಣೆಗೆ ಕಚೇರಿ ಸಮಯದಲ್ಲಿ ಮಾತ್ರ ಲ್ಯಾಂಡ್‌ಲೈನ್‌ಗೆ ಕರೆ ಮಾಡಿ.", "விசாரணைக்கு அலுவலக நேரத்தில் மட்டும் லேண்ட்லைனில் தொடர்பு கொள்ளவும்.", "విచారణకు కార్యాలయ వేళల్లో మాత్రమే ల్యాండ్‌లైన్‌లో సంప్రదించండి.", "चौकशीसाठी फक्त कार्यालयीन वेळेत लँडलाइनवर संपर्क करा."], "Page under construction.": ["पेज निर्माणाधीन है।", "ಪುಟ ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿದೆ.", "பக்கம் உருவாக்கத்தில் உள்ளது.", "పేజీ నిర్మాణంలో ఉంది.", "पानाचे काम सुरू आहे."], "Open today. Order in one tap.": ["आज खुला है। एक टैप में ऑर्डर करें।", "ಇಂದು ತೆರೆದಿದೆ. ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ.", "இன்று திறந்திருக்கிறது. ஒரே தட்டலில் ஆர்டர் செய்யுங்கள்.", "ఈ రోజు తెరిచి ఉంది. ఒక్క ట్యాప్‌తో ఆర్డర్ చేయండి.", "आज उघडे आहे. एका टॅपमध्ये ऑर्डर करा."], "Prices, photos, directions and WhatsApp, all easy to find.": ["दाम, फ़ोटो, रास्ता और WhatsApp, सब आसानी से मिले।", "ಬೆಲೆ, ಫೋಟೋ, ದಾರಿ ಮತ್ತು WhatsApp, ಎಲ್ಲವೂ ಸುಲಭವಾಗಿ ಸಿಗುತ್ತದೆ.", "விலை, படங்கள், வழி, WhatsApp அனைத்தும் எளிதாகக் கிடைக்கும்.", "ధరలు, ఫోటోలు, దారి, WhatsApp అన్నీ సులభంగా దొరుకుతాయి.", "किंमती, फोटो, रस्ता आणि WhatsApp, सर्व सहज सापडते."], "Order now": ["अभी ऑर्डर करें", "ಈಗ ಆರ್ಡರ್ ಮಾಡಿ", "இப்போதே ஆர்டர் செய்க", "ఇప్పుడే ఆర్డర్ చేయండి", "आता ऑर्डर करा"], "Built to sell. Checked to be safe.": ["बिक्री के लिए बनी। सुरक्षा के लिए जाँची हुई।", "ಮಾರಾಟಕ್ಕೆ ತಕ್ಕಂತೆ ನಿರ್ಮಾಣ. ಸುರಕ್ಷತೆಗಾಗಿ ಪರಿಶೀಲನೆ.", "விற்பனைக்காக உருவாக்கம். பாதுகாப்புக்காகச் சோதனை.", "అమ్మకాల కోసం నిర్మాణం. భద్రత కోసం తనిఖీ.", "विक्रीसाठी बनवलेली. सुरक्षिततेसाठी तपासलेली."], "Made for phones first, with your services, timings, map and a call or WhatsApp button.": ["पहले फ़ोन के लिए बनी, आपकी सेवाओं, समय, नक्शे और कॉल या WhatsApp बटन के साथ।", "ಮೊದಲು ಫೋನ್‌ಗಾಗಿ, ನಿಮ್ಮ ಸೇವೆಗಳು, ಸಮಯ, ನಕ್ಷೆ ಮತ್ತು ಕರೆ ಅಥವಾ WhatsApp ಬಟನ್‌ನೊಂದಿಗೆ.", "முதலில் ஃபோனுக்காக, உங்கள் சேவைகள், நேரம், வரைபடம், அழைப்பு அல்லது WhatsApp பொத்தானுடன்.", "ముందుగా ఫోన్ల కోసం, మీ సేవలు, సమయాలు, మ్యాప్, కాల్ లేదా WhatsApp బటన్‌తో.", "आधी फोनसाठी, तुमच्या सेवा, वेळा, नकाशा आणि कॉल किंवा WhatsApp बटणासह."], "Time-saving tools": ["समय बचाने वाले टूल", "ಸಮಯ ಉಳಿಸುವ ಸಾಧನಗಳು", "நேரத்தைச் சேமிக்கும் கருவிகள்", "సమయం ఆదా చేసే సాధనాలు", "वेळ वाचवणारी साधने"], "Enquiry forms, booking lists and simple dashboards in place of repeated manual work.": ["बार-बार के हाथ के काम की जगह पूछताछ फ़ॉर्म, बुकिंग सूची और आसान डैशबोर्ड।", "ಪದೇಪದೇ ಕೈಯಿಂದ ಮಾಡುವ ಕೆಲಸದ ಬದಲು ವಿಚಾರಣೆ ಫಾರ್ಮ್, ಬುಕಿಂಗ್ ಪಟ್ಟಿ ಮತ್ತು ಸರಳ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್.", "திரும்பத் திரும்பச் செய்யும் கைவேலைக்குப் பதிலாக விசாரணைப் படிவங்கள், முன்பதிவுப் பட்டியல்கள், எளிய டாஷ்போர்டுகள்.", "పదేపదే చేతితో చేసే పనికి బదులు విచారణ ఫారాలు, బుకింగ్ జాబితాలు, సులభమైన డాష్‌బోర్డులు.", "वारंवार हाताने करायच्या कामाऐवजी चौकशी फॉर्म, बुकिंग यादी आणि सोपे डॅशबोर्ड."], "Website, Wi-Fi and accounts reviewed, with a short list of what to fix first. Only what you own, with your written permission.": ["वेबसाइट, Wi-Fi और खातों की जाँच, और पहले क्या ठीक करें इसकी छोटी सूची। सिर्फ़ आपकी अपनी चीज़ें, आपकी लिखित अनुमति से।", "ವೆಬ್‌ಸೈಟ್, Wi-Fi ಮತ್ತು ಖಾತೆಗಳ ಪರಿಶೀಲನೆ, ಮೊದಲು ಏನು ಸರಿಪಡಿಸಬೇಕೆಂಬ ಚಿಕ್ಕ ಪಟ್ಟಿ. ನಿಮ್ಮ ಸ್ವಂತದ್ದು ಮಾತ್ರ, ನಿಮ್ಮ ಲಿಖಿತ ಅನುಮತಿಯೊಂದಿಗೆ.", "இணையதளம், Wi-Fi, கணக்குகள் ஆய்வு; முதலில் எதைச் சரிசெய்வது என்ற சிறு பட்டியல். உங்களுக்குச் சொந்தமானவை மட்டும், உங்கள் எழுத்துப்பூர்வ அனுமதியுடன்.", "వెబ్‌సైట్, Wi-Fi, ఖాతాల సమీక్ష; ముందుగా ఏం సరిచేయాలో చిన్న జాబితా. మీ సొంతవి మాత్రమే, మీ లిఖితపూర్వక అనుమతితో.", "वेबसाइट, Wi-Fi आणि खात्यांची तपासणी, आधी काय दुरुस्त करावे याची छोटी यादी. फक्त तुमच्या मालकीचे, तुमच्या लेखी परवानगीने."], "You deal with a real person.": ["आप एक असली इंसान से बात करते हैं।", "ನೀವು ನಿಜವಾದ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ವ್ಯವಹರಿಸುತ್ತೀರಿ.", "நீங்கள் ஒரு உண்மையான நபருடன் பேசுகிறீர்கள்.", "మీరు నిజమైన వ్యక్తితో వ్యవహరిస్తారు.", "तुम्ही खऱ्या माणसाशी व्यवहार करता."], "I'm Priyaansh Jaiswal, founder of EKADANTA Technology (2025) and a final-year cyber security student at RV University. I hold the Google Cybersecurity and IBM Cybersecurity Analyst certificates, and my team of two took third place in the Nokia Shark Tank 2026 preliminary round at RV University.": ["मैं प्रियांश जायसवाल हूँ, EKADANTA Technology (2025) का संस्थापक और RV University में साइबर सुरक्षा का अंतिम वर्ष का छात्र। मेरे पास Google Cybersecurity और IBM Cybersecurity Analyst प्रमाणपत्र हैं, और मेरी दो लोगों की टीम RV University में Nokia Shark Tank 2026 के प्रारंभिक दौर में तीसरे स्थान पर रही।", "ನಾನು ಪ್ರಿಯಾಂಶ್ ಜೈಸ್ವಾಲ್, EKADANTA Technology (2025) ಸಂಸ್ಥಾಪಕ ಮತ್ತು RV University ಯಲ್ಲಿ ಸೈಬರ್ ಭದ್ರತೆಯ ಅಂತಿಮ ವರ್ಷದ ವಿದ್ಯಾರ್ಥಿ. ನನ್ನ ಬಳಿ Google Cybersecurity ಮತ್ತು IBM Cybersecurity Analyst ಪ್ರಮಾಣಪತ್ರಗಳಿವೆ, ಮತ್ತು ನಮ್ಮ ಇಬ್ಬರ ತಂಡ RV University ಯ Nokia Shark Tank 2026 ಪ್ರಾಥಮಿಕ ಸುತ್ತಿನಲ್ಲಿ ಮೂರನೇ ಸ್ಥಾನ ಪಡೆಯಿತು.", "நான் பிரியான்ஷ் ஜெய்ஸ்வால், EKADANTA Technology (2025) நிறுவனர், RV University-இல் இணையப் பாதுகாப்பு இறுதியாண்டு மாணவர். Google Cybersecurity, IBM Cybersecurity Analyst சான்றிதழ்கள் பெற்றுள்ளேன்; RV University-இல் நடந்த Nokia Shark Tank 2026 முதற்கட்டச் சுற்றில் எங்கள் இருவர் குழு மூன்றாம் இடம் பெற்றது.", "నేను ప్రియాంశ్ జైస్వాల్, EKADANTA Technology (2025) వ్యవస్థాపకుడిని, RV University లో సైబర్ భద్రత చివరి సంవత్సరం విద్యార్థిని. నాకు Google Cybersecurity, IBM Cybersecurity Analyst సర్టిఫికెట్లు ఉన్నాయి; RV University లో జరిగిన Nokia Shark Tank 2026 ప్రాథమిక రౌండ్‌లో మా ఇద్దరి జట్టు మూడో స్థానం సాధించింది.", "मी प्रियांश जायसवाल, EKADANTA Technology (2025) चा संस्थापक आणि RV University मध्ये सायबर सुरक्षेचा अंतिम वर्षाचा विद्यार्थी. माझ्याकडे Google Cybersecurity आणि IBM Cybersecurity Analyst प्रमाणपत्रे आहेत, आणि आमच्या दोघांच्या संघाने RV University मधील Nokia Shark Tank 2026 च्या प्राथमिक फेरीत तिसरा क्रमांक मिळवला."], "Things we have built": ["हमने जो बनाया है", "ನಾವು ನಿರ್ಮಿಸಿರುವುದು", "நாங்கள் உருவாக்கியவை", "మేము నిర్మించినవి", "आम्ही बनवलेल्या गोष्टी"], "Personal and college projects by the founder, with public code.": ["संस्थापक के निजी और कॉलेज प्रोजेक्ट, जिनका कोड सार्वजनिक है।", "ಸಂಸ್ಥಾಪಕರ ವೈಯಕ್ತಿಕ ಮತ್ತು ಕಾಲೇಜು ಯೋಜನೆಗಳು, ಸಾರ್ವಜನಿಕ ಕೋಡ್‌ನೊಂದಿಗೆ.", "நிறுவனரின் தனிப்பட்ட மற்றும் கல்லூரித் திட்டங்கள், பொதுவில் உள்ள நிரலுடன்.", "వ్యవస్థాపకుడి వ్యక్తిగత, కళాశాల ప్రాజెక్టులు, పబ్లిక్ కోడ్‌తో.", "संस्थापकाचे वैयक्तिक आणि महाविद्यालयीन प्रकल्प, सार्वजनिक कोडसह."], "Blocks a risky login to cloud data even when the password is right.": ["पासवर्ड सही होने पर भी क्लाउड डेटा में जोखिम भरा लॉगिन रोकता है।", "ಪಾಸ್‌ವರ್ಡ್ ಸರಿಯಿದ್ದರೂ ಕ್ಲೌಡ್ ಡೇಟಾಗೆ ಅಪಾಯಕಾರಿ ಲಾಗಿನ್ ತಡೆಯುತ್ತದೆ.", "கடவுச்சொல் சரியாக இருந்தாலும் கிளவுட் தரவில் ஆபத்தான உள்நுழைவைத் தடுக்கிறது.", "పాస్‌వర్డ్ సరైనదైనా క్లౌడ్ డేటాలోకి ప్రమాదకర లాగిన్‌ను అడ్డుకుంటుంది.", "पासवर्ड बरोबर असला तरी क्लाउड डेटावरील धोकादायक लॉगिन रोखते."], "A web app for income, expenses, budgets and savings goals.": ["आमदनी, खर्च, बजट और बचत लक्ष्यों के लिए वेब ऐप।", "ಆದಾಯ, ಖರ್ಚು, ಬಜೆಟ್ ಮತ್ತು ಉಳಿತಾಯ ಗುರಿಗಳಿಗಾಗಿ ವೆಬ್ ಆ್ಯಪ್.", "வருமானம், செலவு, பட்ஜெட், சேமிப்பு இலக்குகளுக்கான வலைச் செயலி.", "ఆదాయం, ఖర్చులు, బడ్జెట్లు, పొదుపు లక్ష్యాల కోసం వెబ్ యాప్.", "उत्पन्न, खर्च, बजेट आणि बचत उद्दिष्टांसाठी वेब ॲप."], "QR phishing detector": ["QR फ़िशिंग डिटेक्टर", "QR ಫಿಶಿಂಗ್ ಪತ್ತೆಕಾರಕ", "QR ஃபிஷிங் கண்டறிவி", "QR ఫిషింగ్ డిటెక్టర్", "QR फिशिंग डिटेक्टर"], "Warns you when the link behind a QR code looks dangerous.": ["QR कोड के पीछे का लिंक खतरनाक लगे तो चेतावनी देता है।", "QR ಕೋಡ್ ಹಿಂದಿನ ಲಿಂಕ್ ಅಪಾಯಕಾರಿಯಾಗಿ ಕಂಡರೆ ಎಚ್ಚರಿಸುತ್ತದೆ.", "QR குறியீட்டின் பின்னுள்ள இணைப்பு ஆபத்தாகத் தெரிந்தால் எச்சரிக்கிறது.", "QR కోడ్ వెనుక లింక్ ప్రమాదకరంగా ఉంటే హెచ్చరిస్తుంది.", "QR कोडमागील लिंक धोकादायक वाटल्यास इशारा देते."], "Network intrusion detection": ["नेटवर्क घुसपैठ पहचान", "ನೆಟ್‌ವರ್ಕ್ ಒಳನುಗ್ಗುವಿಕೆ ಪತ್ತೆ", "வலையமைப்பு ஊடுருவல் கண்டறிதல்", "నెట్‌వర్క్ చొరబాటు గుర్తింపు", "नेटवर्क घुसखोरी ओळख"], "Watches a network for attacks and raises alerts on a live dashboard.": ["नेटवर्क पर हमलों पर नज़र रखता है और लाइव डैशबोर्ड पर अलर्ट देता है।", "ನೆಟ್‌ವರ್ಕ್ ಮೇಲಿನ ದಾಳಿ ಗಮನಿಸಿ ಲೈವ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತದೆ.", "வலையமைப்பில் தாக்குதல்களைக் கண்காணித்து நேரலை டாஷ்போர்டில் எச்சரிக்கிறது.", "నెట్‌వర్క్‌పై దాడులను గమనించి లైవ్ డాష్‌బోర్డ్‌లో హెచ్చరిస్తుంది.", "नेटवर्कवरील हल्ल्यांवर लक्ष ठेवून लाइव्ह डॅशबोर्डवर सूचना देते."], "View the code": ["कोड देखें", "ಕೋಡ್ ನೋಡಿ", "நிரலைக் காண்க", "కోడ్ చూడండి", "कोड पहा"], "Four steps to live.": ["चार कदम और साइट चालू।", "ನಾಲ್ಕು ಹೆಜ್ಜೆಗಳಲ್ಲಿ ಲೈವ್.", "நான்கு படிகளில் நேரலை.", "నాలుగు అడుగుల్లో లైవ్.", "चार पायऱ्यांत साइट सुरू."], "Tell us what your business needs.": ["हमें बताएँ कि आपके कारोबार को क्या चाहिए।", "ನಿಮ್ಮ ವ್ಯಾಪಾರಕ್ಕೆ ಏನು ಬೇಕು ಎಂದು ತಿಳಿಸಿ.", "உங்கள் தொழிலுக்கு என்ன தேவை என்று சொல்லுங்கள்.", "మీ వ్యాపారానికి ఏం కావాలో చెప్పండి.", "तुमच्या व्यवसायाला काय हवे ते सांगा."], "Get a written scope, price and date.": ["काम, दाम और तारीख लिखित में पाएँ।", "ಕೆಲಸ, ಬೆಲೆ ಮತ್ತು ದಿನಾಂಕ ಲಿಖಿತವಾಗಿ ಪಡೆಯಿರಿ.", "வேலை விவரம், விலை, தேதி எழுத்தில் பெறுங்கள்.", "పని వివరాలు, ధర, తేదీ రాతపూర్వకంగా పొందండి.", "कामाचे स्वरूप, किंमत आणि तारीख लेखी मिळवा."], "See a draft and ask for changes.": ["ड्राफ़्ट देखें और बदलाव बताएँ।", "ಕರಡು ನೋಡಿ, ಬದಲಾವಣೆ ಕೇಳಿ.", "வரைவைப் பார்த்து மாற்றங்களைக் கேளுங்கள்.", "డ్రాఫ్ట్ చూసి మార్పులు అడగండి.", "मसुदा पहा आणि बदल सांगा."], "Go live, and learn how to update it.": ["साइट चालू करें और उसे अपडेट करना सीखें।", "ಲೈವ್ ಮಾಡಿ, ಅಪ್‌ಡೇಟ್ ಮಾಡುವುದನ್ನು ಕಲಿಯಿರಿ.", "நேரலைக்குக் கொண்டு வந்து, புதுப்பிக்கக் கற்றுக்கொள்ளுங்கள்.", "లైవ్ చేసి, అప్‌డేట్ చేయడం నేర్చుకోండి.", "साइट सुरू करा आणि ती अपडेट करायला शिका."], "Let's build yours.": ["चलिए, आपकी साइट बनाते हैं।", "ನಿಮ್ಮದನ್ನು ನಿರ್ಮಿಸೋಣ.", "உங்களுடையதை உருவாக்குவோம்.", "మీది నిర్మిద్దాం.", "चला, तुमची साइट बनवूया."], "One message is enough to start.": ["शुरू करने के लिए एक संदेश काफ़ी है।", "ಆರಂಭಿಸಲು ಒಂದು ಸಂದೇಶ ಸಾಕು.", "தொடங்க ஒரு செய்தி போதும்.", "మొదలుపెట్టడానికి ఒక్క సందేశం చాలు.", "सुरू करण्यासाठी एक संदेश पुरेसा आहे."], "Message us on WhatsApp": ["WhatsApp पर संदेश भेजें", "WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ", "WhatsApp-இல் செய்தி அனுப்புங்கள்", "WhatsApp లో సందేశం పంపండి", "WhatsApp वर संदेश पाठवा"], "EKADANTA Technology, Electronic City, Bengaluru": ["EKADANTA Technology, इलेक्ट्रॉनिक सिटी, बेंगलुरु", "EKADANTA Technology, ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ, ಬೆಂಗಳೂರು", "EKADANTA Technology, எலக்ட்ரானிக் சிட்டி, பெங்களூரு", "EKADANTA Technology, ఎలక్ట్రానిక్ సిటీ, బెంగళూరు", "EKADANTA Technology, इलेक्ट्रॉनिक सिटी, बेंगळुरू"], "Your Business": ["आपका कारोबार", "ನಿಮ್ಮ ವ್ಯಾಪಾರ", "உங்கள் தொழில்", "మీ వ్యాపారం", "तुमचा व्यवसाय"], "Fresh every morning.": ["हर सुबह ताज़ा।", "ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ತಾಜಾ.", "ஒவ்வொரு காலையும் புதிது.", "ప్రతి ఉదయం తాజాగా.", "रोज सकाळी ताजे."], "Care close to home.": ["घर के पास इलाज।", "ಮನೆಯ ಹತ್ತಿರವೇ ಆರೈಕೆ.", "வீட்டருகே மருத்துவம்.", "ఇంటికి దగ్గరలో వైద్యం.", "घराजवळ उपचार."], "Small batches, real attention.": ["छोटे बैच, पूरा ध्यान।", "ಚಿಕ್ಕ ಬ್ಯಾಚ್, ಪೂರ್ಣ ಗಮನ.", "சிறிய குழுக்கள், முழுக் கவனம்.", "చిన్న బ్యాచ్‌లు, పూర్తి శ్రద్ధ.", "लहान बॅच, पूर्ण लक्ष."], "Look your best today.": ["आज सबसे अच्छे दिखें।", "ಇಂದು ಅತ್ಯುತ್ತಮವಾಗಿ ಕಾಣಿರಿ.", "இன்று அழகாகத் தோன்றுங்கள்.", "ఈ రోజు అందంగా కనిపించండి.", "आज सर्वोत्तम दिसा."], "Everything you need, nearby.": ["ज़रूरत की हर चीज़, पास में।", "ನಿಮಗೆ ಬೇಕಾದದ್ದೆಲ್ಲ ಹತ್ತಿರದಲ್ಲೇ.", "தேவையான அனைத்தும் அருகிலேயே.", "కావలసినవన్నీ దగ్గరలోనే.", "लागणारे सर्व काही जवळच."], "Book a visit": ["अपॉइंटमेंट लें", "ಭೇಟಿ ಕಾಯ್ದಿರಿಸಿ", "வருகையைப் பதிவு செய்க", "విజిట్ బుక్ చేయండి", "भेट ठरवा"], "Request a call back": ["कॉल बैक माँगें", "ಮರುಕರೆ ಕೋರಿ", "திரும்ப அழைக்கக் கேளுங்கள்", "తిరిగి కాల్ కోరండి", "कॉल बॅक मागवा"], "Book a slot": ["स्लॉट बुक करें", "ಸ್ಲಾಟ್ ಕಾಯ್ದಿರಿಸಿ", "நேரத்தைப் பதிவு செய்க", "స్లాట్ బుక్ చేయండి", "वेळ बुक करा"], "Ask on WhatsApp": ["WhatsApp पर पूछें", "WhatsApp ನಲ್ಲಿ ಕೇಳಿ", "WhatsApp-இல் கேளுங்கள்", "WhatsApp లో అడగండి", "WhatsApp वर विचारा"], "Sourdough loaf": ["सॉरडो ब्रेड", "ಸಾರ್‌ಡೋ ಬ್ರೆಡ್", "சோர்டோ ரொட்டி", "సోర్‌డో బ్రెడ్", "सॉरडो ब्रेड"], "Ready 8 am": ["सुबह 8 बजे", "ಬೆಳಿಗ್ಗೆ 8ಕ್ಕೆ", "காலை 8 மணி", "ఉదయం 8కి", "सकाळी 8 वाजता"], "Custom cakes": ["ऑर्डर पर केक", "ಆರ್ಡರ್ ಕೇಕ್", "ஆர்டர் கேக்", "ఆర్డర్ కేకులు", "ऑर्डरचे केक"], "Order ahead": ["पहले ऑर्डर दें", "ಮುಂಚಿತವಾಗಿ ಹೇಳಿ", "முன்கூட்டியே", "ముందుగా ఆర్డర్", "आधी सांगा"], "Open today": ["आज खुला", "ಇಂದು ತೆರೆದಿದೆ", "இன்று திறப்பு", "ఈ రోజు తెరిచి ఉంది", "आज उघडे"], "8 am to 9 pm": ["सुबह 8 से रात 9", "ಬೆಳಿಗ್ಗೆ 8 ರಿಂದ ರಾತ್ರಿ 9", "காலை 8 - இரவு 9", "ఉ. 8 - రా. 9", "सकाळी 8 ते रात्री 9"], "General physician": ["जनरल फ़िज़िशियन", "ಸಾಮಾನ್ಯ ವೈದ್ಯರು", "பொது மருத்துவர்", "జనరల్ ఫిజీషియన్", "जनरल फिजिशियन"], "10 am to 1 pm": ["सुबह 10 से 1", "ಬೆಳಿಗ್ಗೆ 10 ರಿಂದ 1", "காலை 10 - 1", "ఉ. 10 - మ. 1", "सकाळी 10 ते 1"], "Child health": ["बाल स्वास्थ्य", "ಮಕ್ಕಳ ಆರೋಗ್ಯ", "குழந்தை நலம்", "పిల్లల ఆరోగ్యం", "बाल आरोग्य"], "5 to 8 pm": ["शाम 5 से 8", "ಸಂಜೆ 5 ರಿಂದ 8", "மாலை 5 - 8", "సా. 5 - 8", "संध्याकाळी 5 ते 8"], "Health check-up": ["स्वास्थ्य जाँच", "ಆರೋಗ್ಯ ತಪಾಸಣೆ", "உடல் பரிசோதனை", "ఆరోగ్య పరీక్ష", "आरोग्य तपासणी"], "By appointment": ["अपॉइंटमेंट से", "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ", "முன்பதிவின் பேரில்", "అపాయింట్‌మెంట్‌తో", "वेळ ठरवून"], "Class 10 batch": ["कक्षा 10 बैच", "10ನೇ ತರಗತಿ ಬ್ಯಾಚ್", "10ஆம் வகுப்புக் குழு", "10వ తరగతి బ్యాచ్", "इयत्ता 10 बॅच"], "6 seats left": ["6 सीटें बाकी", "6 ಸೀಟು ಬಾಕಿ", "6 இடங்கள் உள்ளன", "6 సీట్లు ఉన్నాయి", "6 जागा शिल्लक"], "Class 12 batch": ["कक्षा 12 बैच", "12ನೇ ತರಗತಿ ಬ್ಯಾಚ್", "12ஆம் வகுப்புக் குழு", "12వ తరగతి బ్యాచ్", "इयत्ता 12 बॅच"], "Mon, Wed, Fri": ["सोम, बुध, शुक्र", "ಸೋಮ, ಬುಧ, ಶುಕ್ರ", "திங்கள், புதன், வெள்ளி", "సోమ, బుధ, శుక్ర", "सोम, बुध, शुक्र"], "Demo class": ["डेमो क्लास", "ಡೆಮೊ ತರಗತಿ", "மாதிரி வகுப்பு", "డెమో క్లాస్", "डेमो क्लास"], "Saturday": ["शनिवार", "ಶನಿವಾರ", "சனிக்கிழமை", "శనివారం", "शनिवार"], "Haircut": ["हेयरकट", "ಕೇಶ ಕತ್ತರಿ", "முடி வெட்டுதல்", "హెయిర్‌కట్", "हेअरकट"], "30 minutes": ["30 मिनट", "30 ನಿಮಿಷ", "30 நிமிடம்", "30 నిమిషాలు", "30 मिनिटे"], "Bridal package": ["ब्राइडल पैकेज", "ವಧು ಪ್ಯಾಕೇಜ್", "மணப்பெண் தொகுப்பு", "పెళ్లికూతురు ప్యాకేజీ", "वधू पॅकेज"], "Ask us": ["हमसे पूछें", "ನಮ್ಮನ್ನು ಕೇಳಿ", "எங்களிடம் கேளுங்கள்", "మమ్మల్ని అడగండి", "आम्हाला विचारा"], "10 am to 8 pm": ["सुबह 10 से रात 8", "ಬೆಳಿಗ್ಗೆ 10 ರಿಂದ ರಾತ್ರಿ 8", "காலை 10 - இரவு 8", "ఉ. 10 - రా. 8", "सकाळी 10 ते रात्री 8"], "New arrivals": ["नया सामान", "ಹೊಸ ಸರಕು", "புதிய வரவுகள்", "కొత్త సరుకు", "नवीन माल"], "This week": ["इस हफ़्ते", "ಈ ವಾರ", "இந்த வாரம்", "ఈ వారం", "या आठवड्यात"], "Home delivery": ["होम डिलीवरी", "ಮನೆಗೆ ವಿತರಣೆ", "வீட்டு விநியோகம்", "హోమ్ డెలివరీ", "घरपोच सेवा"], "Within 3 km": ["3 किमी के अंदर", "3 ಕಿ.ಮೀ ಒಳಗೆ", "3 கி.மீ. உள்ளே", "3 కి.మీ లోపల", "3 किमी आत"], "9 am to 10 pm": ["सुबह 9 से रात 10", "ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ರಾತ್ರಿ 10", "காலை 9 - இரவு 10", "ఉ. 9 - రా. 10", "सकाळी 9 ते रात्री 10"]},LANGS=['hi','kn','ta','te','mr'];
+let lang='en';const t=s=>lang==='en'?s:(T[s]||[])[LANGS.indexOf(lang)]||s;
+// business preview
+const K=[
+['Fresh every morning.','#d9480f','Order now',[['Sourdough loaf','Ready 8 am'],['Custom cakes','Order ahead'],['Open today','8 am to 9 pm']]],
+['Care close to home.','#0b7a75','Book a visit',[['General physician','10 am to 1 pm'],['Child health','5 to 8 pm'],['Health check-up','By appointment']]],
+['Small batches, real attention.','#4c35c9','Request a call back',[['Class 10 batch','6 seats left'],['Class 12 batch','Mon, Wed, Fri'],['Demo class','Saturday']]],
+['Look your best today.','#c2255c','Book a slot',[['Haircut','30 minutes'],['Bridal package','Ask us'],['Open today','10 am to 8 pm']]],
+['Everything you need, nearby.','#1864ab','Ask on WhatsApp',[['New arrivals','This week'],['Home delivery','Within 3 km'],['Open today','9 am to 10 pm']]]];
+let kind=0;
+function show(){const [line,c,cta,rows]=K[kind],name=$('#biz').value.trim();
+$('#name').textContent=name||t('Your Business');$('#line').textContent=t(line);$('#cta').textContent=t(cta);$('#screen').style.setProperty('--c',c);$('#phone').style.setProperty('--c',c);
+$('#rows').replaceChildren(...rows.map((r,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=t(r[0]);b.textContent=t(r[1]);li.style.animationDelay=i*90+'ms';li.append(a,b);return li}));
+const msg='https://wa.me/919930295922?text='+encodeURIComponent('Hi Priyaansh, I want a website'+(name?' for '+name:'')+'.');$('#want').href=msg;$('#want2').href=msg}
+$('#biz').oninput=()=>{const v=$('#biz').value.trim();$('#name').textContent=v||t('Your Business');const u='https://wa.me/919930295922?text='+encodeURIComponent('Hi Priyaansh, I want a website'+(v?' for '+v:'')+'.');$('#want').href=u;$('#want2').href=u};
+$('#ask').onsubmit=e=>{e.preventDefault();show();$('#try').scrollIntoView()};
+$$('.chips button').forEach(b=>b.onclick=()=>{kind=+b.dataset.k;$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));show()});
+show();
+$('#range').oninput=e=>$('#ba').style.setProperty('--p',e.target.value+'%');
+// reveal on scroll, progress bar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.15)e.target.classList.add('in');else if(!e.isIntersecting)e.target.classList.remove('in')}),{threshold:[0,.15]});
+$$('.reveal').forEach(el=>io.observe(el));
+// particle field
+const cv=$('#fx'),x=cv.getContext('2d');let W,H,P=[],shapes={},cur=null,mx=-999,my=-999,tx=0,ty=0;
+function sample(draw){const c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d');g.fillStyle=g.strokeStyle='#fff';g.lineWidth=22;g.lineJoin=g.lineCap='round';draw(g);const d=g.getImageData(0,0,600,600).data,pts=[];for(let j=0;j<600;j+=5)for(let i=0;i<600;i+=5)if(d[(j*600+i)*4+3]>128)pts.push([i-300,j-300]);return pts.sort(()=>Math.random()-.5)}
+function build(){const word=(t,size)=>sample(g=>{g.font='800 '+size+'px Syne, Segoe UI, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,300,300,590)});
+shapes={word:word('EKADANTA',130),word1:word('Hi!',300),
+store:sample(g=>{g.strokeRect(120,260,360,250);g.beginPath();g.moveTo(80,230);g.lineTo(140,100);g.lineTo(460,100);g.lineTo(520,230);g.closePath();g.stroke();for(let i=80;i<520;i+=88){g.beginPath();g.arc(i+44,230,44,0,Math.PI);g.stroke()}g.strokeRect(260,370,80,140)}),
+phone:sample(g=>{g.beginPath();g.roundRect(175,40,250,520,44);g.stroke();g.fillRect(250,75,100,14);g.fillRect(215,140,170,110);[300,350,400].forEach(y=>g.fillRect(215,y,170,16));g.beginPath();g.roundRect(215,455,170,55,28);g.fill()}),
+shield:sample(g=>{g.beginPath();g.moveTo(300,50);g.lineTo(500,130);g.quadraticCurveTo(500,420,300,550);g.quadraticCurveTo(100,420,100,130);g.closePath();g.stroke();g.lineWidth=40;g.beginPath();g.moveTo(205,300);g.lineTo(275,370);g.lineTo(400,225);g.stroke()}),
+chat:sample(g=>{g.beginPath();g.roundRect(60,100,480,310,90);g.stroke();g.beginPath();g.moveTo(170,410);g.lineTo(130,520);g.lineTo(290,410);g.stroke();[200,300,400].forEach(i=>{g.beginPath();g.arc(i,255,28,0,7);g.fill()})})};}
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);const n=Math.min(2800,Math.max(900,W*H/400|0));while(P.length<n)P.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,z:Math.random()*2-1,h:Math.random()});P.length=n}
+const panels=$$('[data-shape]');
+function pick(){let best,bd=1e9;for(const p of panels){const r=p.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-H/2)-r.height/2;if(d<bd){bd=d;best=p}}cur=best;
+$('#bar').style.transform='scaleX('+scrollY/Math.max(1,document.body.scrollHeight-H)+')'}
+let vel=0,lastY=scrollY,marq=0,sparks=[];
+const clamp=v=>Math.min(1,Math.max(0,v));
+function motion(){
+ vel+=((scrollY-lastY)-vel)*.15;lastY=scrollY;
+ const hero=$('.hero'),k=clamp(scrollY/(H*.85));
+ hero.style.transform=`translateY(${k*140}px) scale(${1-k*.18})`;hero.style.opacity=1-k*.95;
+ $$('main section:not(.pin)>.wrap').forEach(w=>{const r=w.parentElement.getBoundingClientRect();
+  const inn=clamp((H-r.top)/(H*.6)),out=clamp(r.bottom/(H*.6)),a=1-inn,b=1-out;
+  w.style.transform=a||b?`perspective(1100px) translateY(${(a-b)*90}px) rotateX(${(b-a)*14}deg) scale(${1-(a+b)*.1})`:'';
+  w.style.opacity=Math.min(1,.15+Math.min(inn,out)*1.1)});
+ const m=$('.marq div');marq=(marq+.8+vel*.6)%(m.scrollWidth/2);if(marq<0)marq+=m.scrollWidth/2;m.style.transform=`translateX(${-marq}px) skewX(${Math.max(-18,Math.min(18,-vel*.5))}deg)`;
+ const pin=$('.pin'),track=$('.pin .grid4');
+ if(W>860){const r=pin.getBoundingClientRect(),p=clamp(-r.top/(r.height-H)),far=Math.max(0,track.scrollWidth-track.parentElement.clientWidth+parseFloat(getComputedStyle(track.parentElement).paddingLeft));
+  track.style.transform=`translateX(${-p*far}px)`}else track.style.transform='';
+ const ol=$('.steps'),o=ol.getBoundingClientRect();ol.style.setProperty('--fill',clamp((H*.75-o.top)/o.height));
+ [...ol.children].forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top<H*.7));
+}
+function frame(t){
+ if(!calm)motion();
+ let wy=null,ws=null;if(cur.dataset.shape==='word'){const top=$('.hero h1').getBoundingClientRect().top;wy=(75+top)/2;ws=Math.max(0,top-95)/120}
+ x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+ cv.style.opacity=(W<860?.55:1)*(cur.dataset.a||1);const pts=shapes[cur.dataset.shape],small=W<860,cx=W*(small?.5:+cur.dataset.x),cy=wy??H*+cur.dataset.y,sc0=Math.min(W*(small?(cur.dataset.shape==='word'?1.05:1.3):1),H*1.25)*+cur.dataset.s/600,sc=ws===null?sc0:Math.min(sc0,ws);
+ tx+=((mx<0?0:mx/W-.5)-tx)*.05;ty+=((my<0?0:my/H-.5)-ty)*.05;
+ const box=cur.getBoundingClientRect(),turn=Math.max(-1.2,Math.min(1.2,(box.top+box.height/2-H/2)/H));
+ const a=calm?0:tx*.9+Math.sin(t/2600)*.12+(cur.classList.contains('pin')?0:turn*1.4),ca=Math.cos(a),sa=Math.sin(a);
+ for(let i=0;i<P.length;i++){const p=P[i];let gx,gy,al=.9;
+  if(i<pts.length*1&&i<P.length*.85){const q=pts[i%pts.length],qx=q[0]*sc,qz=p.z*28,f=900/(900+qx*sa+qz*ca);gx=cx+(qx*ca-qz*sa)*f;gy=cy+(q[1]*sc+ty*qx*.2)*f}
+  else{gx=(p.h*7919%1)*W+Math.sin(t/3000+i)*40-tx*80*p.z;gy=(p.h*104729%1)*H+Math.cos(t/3400+i)*40-ty*80*p.z;al=.35}
+  if(calm){p.x=gx;p.y=gy}else{p.vx=(p.vx+(gx-p.x)*.012)*.86;p.vy=(p.vy+(gy-p.y)*.012)*.86;
+   const dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;if(d<14400){const k=(1-d/14400)*3.2,l=Math.sqrt(d)||1;p.vx+=dx/l*k;p.vy+=dy/l*k}
+   p.vy-=vel*.05*p.z;p.x+=p.vx;p.y+=p.vy}
+  const u=Math.min(1,Math.max(0,p.x/W*.8+p.h*.3));
+  x.fillStyle=u<.5?`rgba(255,${154-154*u+0|0},${60+u*162|0},${al})`:`rgba(${255-(u-.5)*356|0},${77+(u-.5)*300|0},${141+(u-.5)*228|0},${al})`;
+  const s=(al>.5?2.8:1.6)+p.z*.8;x.fillRect(p.x,p.y,s,s+Math.min(34,Math.abs(vel*p.z)*.7))}
+ sparks=sparks.filter(q=>(q.l-=.025)>0);for(const q of sparks){q.x+=q.vx;q.y+=q.vy;q.vy+=.04;x.fillStyle=`hsla(${q.h},100%,70%,${q.l})`;x.beginPath();x.arc(q.x,q.y,q.l*3.5,0,7);x.fill()}
+ if(!calm)requestAnimationFrame(frame)}
+const redraw=()=>{if(calm)requestAnimationFrame(frame)};
+addEventListener('resize',()=>{size();pick();redraw()});addEventListener('scroll',()=>{pick();redraw()},{passive:true});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;$('#glow').style.translate=mx+'px '+my+'px';if(!calm&&sparks.length<120)sparks.push({x:mx,y:my,vx:Math.random()*2-1,vy:Math.random()*2-1.5,l:1,h:Math.random()*200+320})},{passive:true});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch'){mx=my=-999}});
+addEventListener('pointerdown',e=>{if(calm||e.target.closest('a,button,input,select,.card,.phone,.ba'))return;for(const p of P){const dx=p.x-e.clientX,dy=p.y-e.clientY,l=Math.hypot(dx,dy)||1;if(l<320){const k=(1-l/320)*38;p.vx+=dx/l*k;p.vy+=dy/l*k}}});
+addEventListener('pointerdown',e=>{if(calm)return;const d=document.createElement('i');d.className='ripple';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.append(d);d.onanimationend=()=>d.remove()});
+// tilt cards and phone, magnetic buttons
+if(fine&&!calm){
+ $$('.tilt').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;c.style.setProperty('--x',a*100+'%');c.style.setProperty('--y',b*100+'%');c.style.transform=`perspective(700px) rotateX(${(.5-b)*9}deg) rotateY(${(a-.5)*9}deg)`};c.onpointerleave=()=>c.style.transform=''});
+ addEventListener('pointermove',e=>{const r=$('#phone').getBoundingClientRect(),a=(e.clientX-r.left-r.width/2)/innerWidth,b=(e.clientY-r.top-r.height/2)/innerHeight;$('#phone').style.transform=`rotateY(${a*28}deg) rotateX(${-b*16}deg)`},{passive:true});
+ $$('.mag').forEach(m=>{m.onpointermove=e=>{const r=m.getBoundingClientRect();m.style.translate=(e.clientX-r.left-r.width/2)*.25+'px '+(e.clientY-r.top-r.height/2)*.4+'px'};m.onpointerleave=()=>m.style.translate=''});
+}
+// language switch: every visible text node keeps its English original
+const nodes=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){const n=walk.currentNode,k=n.nodeValue.trim();if(T[k]&&!n.parentElement.closest('h1,script,#screen'))nodes.push([n,k])}
+const h1=$('.hero h1'),head=h1.textContent.trim();
+function setLang(l){lang=LANGS.includes(l)?l:'en';document.documentElement.lang=lang;$('#lang').value=lang;
+nodes.forEach(([n,k])=>n.nodeValue=t(k));$('#biz').placeholder=t('Your business name');
+h1.replaceChildren(...t(head).split(' ').flatMap((w,i)=>{const s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i);return[s,' ']}));
+show();try{localStorage.lang=lang}catch{}pick();redraw()}
+$('#lang').onchange=e=>setLang(e.target.value);
+// highlight the section in view
+const links=$$('nav a[href^="#"]:not(.btn)');
+const spy=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))),{rootMargin:'-45% 0px -45%'});
+$$('main section').forEach(s=>spy.observe(s));
+// sweep the slider once so people see it can be dragged
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||calm)return;o.disconnect();let touched=false;$('#range').addEventListener('pointerdown',()=>touched=true,{once:true});const t0=performance.now();
+(function step(now){if(touched)return;const k=Math.min(1,(now-t0)/1800),v=50+Math.sin(k*Math.PI*2)*28;$('#range').value=v;$('#ba').style.setProperty('--p',v+'%');if(k<1)requestAnimationFrame(step)})(t0)},{threshold:.6}).observe($('#ba'));
+size();build();pick();requestAnimationFrame(frame);
+let saved;try{saved=localStorage.lang}catch{}
+setLang(saved||navigator.language.slice(0,2));
+document.fonts.load('800 100px Syne').then(build,()=>{});
+</script>
+</body>
+</html>
